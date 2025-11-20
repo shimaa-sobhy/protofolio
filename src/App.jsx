@@ -91,7 +91,7 @@ const Hero = memo(() => {
   const downloadCV = useCallback(() => {
     // إنشاء نافذة جديدة لعرض السيرة الذاتية
     const cvWindow = window.open('', '_blank');
-    
+
     cvWindow.document.write(`
       <!DOCTYPE html>
       <html lang="en">
@@ -472,7 +472,7 @@ const Hero = memo(() => {
                                   optimization (SEO)</li>
                               <li>Integrated subtle motion effects to enhance user experience and increase engagement</li>
                           </ul>
-                          <a href="https://tiny-fairy-5686e8.netlify.app" class="project-link">View Project →</a>
+                          <a href="https://protofolio-site.netlify.app" class="project-link">View Project →</a>
                       </div>
                   </div>
 
@@ -502,7 +502,7 @@ const Hero = memo(() => {
       </body>
       </html>
     `);
-    
+
     cvWindow.document.close();
   }, []);
 
@@ -518,14 +518,14 @@ const Hero = memo(() => {
             <span className="status-dot"></span>
             Available for Work
           </div>
-          
+
           <h1 className="hero-title">
             Hi, I'm <span className="gradient">Alshimaa Sobhy</span>
           </h1>
-          
+
           <p className="hero-subtitle">Frontend Developer specializing in React.js</p>
           <p className="hero-text">
-            Detail-oriented developer focused on building clean UI and smooth user experiences. 
+            Detail-oriented developer focused on building clean UI and smooth user experiences.
             Proven track record in e-commerce platforms and modern web applications.
           </p>
 
@@ -575,7 +575,7 @@ const About = memo(() => {
           <div className="about-content scroll-reveal">
             <h3>Frontend Developer</h3>
             <p>I'm a detail-oriented Frontend Developer focused on building clean UI and smooth user experiences. Specialized in React.js with proven track record in developing e-commerce platforms and modern web solutions.</p>
-            
+
             <div className="about-highlights">
               <div className="highlight-item">
                 <strong>Education</strong>
@@ -692,29 +692,29 @@ const Blog = memo(() => {
   const [selectedPost, setSelectedPost] = useState(null);
 
   const posts = [
-    { 
+    {
       id: 1,
-      title: 'Getting Started with React Hooks', 
-      date: 'Nov 15, 2024', 
+      title: 'Getting Started with React Hooks',
+      date: 'Nov 15, 2024',
       excerpt: 'Learn how to use React Hooks to build powerful components',
       content: 'React Hooks revolutionized the way we write React components. In this comprehensive guide, we\'ll explore useState, useEffect, and custom hooks. Hooks allow you to use state and other React features without writing a class. They make your code more reusable and easier to understand. We\'ll build practical examples and learn best practices for using hooks in your applications.',
-      image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop' 
+      image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop'
     },
-    { 
+    {
       id: 2,
-      title: 'Tailwind CSS Best Practices', 
-      date: 'Nov 10, 2024', 
+      title: 'Tailwind CSS Best Practices',
+      date: 'Nov 10, 2024',
       excerpt: 'Tips and tricks for writing clean Tailwind CSS code',
       content: 'Tailwind CSS is a utility-first framework that speeds up development. In this article, we\'ll cover best practices for organizing your Tailwind classes, creating reusable components, and optimizing your production build. Learn how to use @apply directive, customize your theme, and write maintainable utility-first CSS. We\'ll also explore responsive design patterns and dark mode implementation.',
-      image: 'https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=600&h=400&fit=crop' 
+      image: 'https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=600&h=400&fit=crop'
     },
-    { 
+    {
       id: 3,
-      title: 'Building Responsive Layouts', 
-      date: 'Nov 5, 2024', 
+      title: 'Building Responsive Layouts',
+      date: 'Nov 5, 2024',
       excerpt: 'Modern approaches to creating responsive web designs',
       content: 'Responsive design is essential in modern web development. This guide covers CSS Grid, Flexbox, and media queries to create layouts that work on any device. We\'ll explore mobile-first design principles, breakpoint strategies, and advanced techniques for building fluid, adaptive interfaces. Learn how to handle images, typography, and navigation across different screen sizes.',
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop' 
+      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop'
     }
   ];
 
@@ -778,12 +778,12 @@ const Blog = memo(() => {
 });
 
 const Contact = memo(() => {
-  const [form, setForm] = useState({ 
-    name: '', 
-    email: '', 
-    message: '' 
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    message: ''
   });
-  
+
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('');
@@ -832,7 +832,7 @@ const Contact = memo(() => {
   // Validate all fields
   const validateForm = () => {
     const newErrors = {};
-    
+
     newErrors.name = validateField('name', form.name);
     newErrors.email = validateField('email', form.email);
     newErrors.message = validateField('message', form.message);
@@ -859,7 +859,7 @@ const Contact = memo(() => {
   const handleBlur = (e) => {
     const { name } = e.target;
     setTouched(prev => ({ ...prev, [name]: true }));
-    
+
     setErrors(prev => ({
       ...prev,
       [name]: validateField(name, form[name])
@@ -868,18 +868,18 @@ const Contact = memo(() => {
 
   // Check if form is valid
   const isFormValid = () => {
-    return form.name.trim() && 
-           form.email.trim() && 
-           form.message.trim() && 
-           form.message.trim().length >= 10 &&
-           !errors.name && 
-           !errors.email && 
-           !errors.message;
+    return form.name.trim() &&
+      form.email.trim() &&
+      form.message.trim() &&
+      form.message.trim().length >= 10 &&
+      !errors.name &&
+      !errors.email &&
+      !errors.message;
   };
 
   const sendEmail = useCallback(async (e) => {
     e.preventDefault();
-    
+
     // Mark all fields as touched
     setTouched({
       name: true,
@@ -899,7 +899,7 @@ const Contact = memo(() => {
     try {
       const response = await fetch('https://formspree.io/f/mkgyodbg', {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -953,17 +953,17 @@ const Contact = memo(() => {
             </a>
           ))}
         </div>
-        
+
         <form onSubmit={sendEmail} className="contact-form scroll-reveal" noValidate>
           <div className="form-row">
             <div className="form-group">
-              <input 
-                type="text" 
+              <input
+                type="text"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                placeholder="Your Name *" 
+                placeholder="Your Name *"
                 className={touched.name && errors.name ? 'error' : touched.name && !errors.name ? 'success' : ''}
                 disabled={loading}
               />
@@ -982,13 +982,13 @@ const Contact = memo(() => {
             </div>
 
             <div className="form-group">
-              <input 
-                type="email" 
+              <input
+                type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                placeholder="Your Email *" 
+                placeholder="Your Email *"
                 className={touched.email && errors.email ? 'error' : touched.email && !errors.email ? 'success' : ''}
                 disabled={loading}
               />
@@ -1008,13 +1008,13 @@ const Contact = memo(() => {
           </div>
 
           <div className="form-group">
-            <textarea 
-              rows={5} 
+            <textarea
+              rows={5}
               name="message"
               value={form.message}
               onChange={handleChange}
               onBlur={handleBlur}
-              placeholder="Your Message *" 
+              placeholder="Your Message *"
               className={touched.message && errors.message ? 'error' : touched.message && !errors.message ? 'success' : ''}
               disabled={loading}
             />
@@ -1046,7 +1046,7 @@ const Contact = memo(() => {
               </div>
             </div>
           )}
-          
+
           {status === 'error' && (
             <div className="form-status error">
               <AlertCircle size={18} />
@@ -1056,7 +1056,7 @@ const Contact = memo(() => {
               </div>
             </div>
           )}
-          
+
           {status === 'validation_error' && (
             <div className="form-status error">
               <AlertCircle size={18} />
@@ -1067,12 +1067,12 @@ const Contact = memo(() => {
             </div>
           )}
 
-          <button 
-            type="submit" 
-            disabled={loading || !isFormValid()} 
+          <button
+            type="submit"
+            disabled={loading || !isFormValid()}
             className={`btn btn-primary btn-full ${!isFormValid() ? 'btn-disabled' : ''}`}
           >
-            <Send size={18} /> 
+            <Send size={18} />
             {loading ? 'Sending...' : 'Send Message'}
           </button>
         </form>
@@ -1116,11 +1116,11 @@ const Footer = memo(() => {
           <p>© {new Date().getFullYear()} Alshimaa Sobhy Ali. All rights reserved.</p>
         </div>
       </div>
-      
+
       {/* السهم يظهر فقط عند التمرير لأسفل */}
       {showScrollTop && (
         <button onClick={scrollToTop} className="back-to-top" aria-label="Back to top">
-          <ChevronRight size={24} style={{transform: 'rotate(-90deg)'}} />
+          <ChevronRight size={24} style={{ transform: 'rotate(-90deg)' }} />
         </button>
       )}
     </footer>
@@ -1142,7 +1142,7 @@ export default function App() {
     const handleScroll = () => {
       const sections = ['home', 'about', 'services', 'projects', 'blog', 'contact'];
       const scroll = window.scrollY + 150;
-      
+
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -1162,7 +1162,7 @@ export default function App() {
         }
       });
     };
-    
+
     window.addEventListener('scroll', handleScroll);
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
